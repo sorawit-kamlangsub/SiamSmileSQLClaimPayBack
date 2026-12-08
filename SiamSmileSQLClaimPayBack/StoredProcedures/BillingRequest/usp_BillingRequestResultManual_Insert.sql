@@ -1,10 +1,14 @@
-﻿USE [ClaimPayBack]
+USE [ClaimPayBack]
 GO
-/****** Object:  StoredProcedure [dbo].[usp_BillingRequestResultManual_Insert]    Script Date: 21/1/2569 14:51:48 ******/
+
+/****** Object:  StoredProcedure [dbo].[usp_BillingRequestResultManual_Insert]    Script Date: 12/8/2026 8:53:39 AM ******/
 SET ANSI_NULLS ON
 GO
+
 SET QUOTED_IDENTIFIER ON
 GO
+
+
 -- =============================================
 -- Author:		Siriphong Narkphung
 -- Create date: 2022-12-14
@@ -12,6 +16,7 @@ GO
 -- UpdatedDate: /*20230913 1708 bell เพิ่มเงื่อนไข validate ไม่ให้เกินยอด*/
 -- UpdatedDate: /*20230920 1543 Chanadol เพิ่ม type*/
 -- UpdateDate:  20260121 Sorawit.k แก้ validate กรุณาตรวจสอบยอดเงิน IF @CoverAmount >= (@a_Total - @a_Receive) => IF @CoverAmount >= @a_Total
+-- UpdateDate:  20261124 Krekpon.d แก้ validate Skip Validate Only AIG
 -- Description:	<Description,,>
 -- =============================================
 ALTER PROCEDURE [dbo].[usp_BillingRequestResultManual_Insert]
@@ -19,7 +24,8 @@ ALTER PROCEDURE [dbo].[usp_BillingRequestResultManual_Insert]
 	@ClaimHeaderGroupImportDetailId	INT
 	,@CoverAmount					DECIMAL (16,2)
 	,@IsCheckManual					INT
-	,@CreatedByUserId				INT 
+	,@CreatedByUserId				INT
+	,@InsuranceId					INT			--20261124 Krekpon.d
 AS
 BEGIN
 	-- SET NOCOUNT ON added to prevent extra result sets from
@@ -39,6 +45,7 @@ BEGIN
 	DECLARE @Count			INT;
 	DECLARE @BillingRequestResultDetailId	INT;
 	DECLARE @ChkCoverAmount	DECIMAL (16,2);
+	
 	-------------------------------------------------------------------
 	DECLARE @BillingRequestResultHeaderId	INT;
 	DECLARE @Code							VARCHAR(20)		= 'BQGR';
@@ -184,6 +191,7 @@ IF @IsResult = 1
     
 		DECLARE @a_Receive DECIMAL(16,2);
 		DECLARE @a_Total DECIMAL(16,2);
+		DECLARE @AIG_InsuranceId INT = 1120992;
 
 	
 		SELECT @a_Receive = SUM(d.CoverAmount)
@@ -199,13 +207,17 @@ IF @IsResult = 1
 		FROM dbo.ClaimHeaderGroupImportDetail
 		WHERE ClaimHeaderGroupImportDetailId = @ClaimHeaderGroupImportDetailId
 
+
 		IF @a_Receive IS NULL SET @a_Receive = 0;
 		IF @a_Total IS NULL SET @a_Total = 0;
 
-		IF @CoverAmount >= @a_Total
+		IF @InsuranceId <> @AIG_InsuranceId
 			BEGIN
-				SET @IsResult = 0;
-				SET @Msg = N'กรุณาตรวจสอบยอดเงิน'
+					IF @CoverAmount >= @a_Total
+						BEGIN
+							SET @IsResult = 0;
+							SET @Msg = N'กรุณาตรวจสอบยอดเงิน'
+						END
 			END
 
 	END
@@ -382,5 +394,7 @@ IF @IsResult = 1
 		       SELECT @IsResult IsResult		  					
 				,@Result Result					  					
 				,@Msg	 Msg 	
-				,@ClaimCode
+				,@ClaimCode ClaimCode
 END
+GO
+
