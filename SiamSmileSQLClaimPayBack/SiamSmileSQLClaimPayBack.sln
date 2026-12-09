@@ -162,6 +162,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Queries", "Queries", "{972E
 		Queries\SelectClaimBillingRequestResultConfirmValidate.sql = Queries\SelectClaimBillingRequestResultConfirmValidate.sql
 		Queries\SelectClaimHeaderGroupCodePerfectForAutomateTest.sql = Queries\SelectClaimHeaderGroupCodePerfectForAutomateTest.sql
 		Queries\SelectClaimMiscToClaimPayBackCreate.sql = Queries\SelectClaimMiscToClaimPayBackCreate.sql
+		Queries\SelectClaimOnlineSSSPA-SSS-By-ProductTypeId.sql = Queries\SelectClaimOnlineSSSPA-SSS-By-ProductTypeId.sql
 		Queries\SelectColumnName.sql = Queries\SelectColumnName.sql
 		Queries\SelectDocStorageMainIndexFromClaimMisc.sql = Queries\SelectDocStorageMainIndexFromClaimMisc.sql
 		Queries\SelectFindClaimByClaimHeaderGroupCode.sql = Queries\SelectFindClaimByClaimHeaderGroupCode.sql
@@ -277,7 +278,7 @@ Global
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{81F9C8E8-7583-A700-5CE6-F9B6F3403E8E}.Default|Default.ActiveCfg = Default
-		{2FD14A87-9B17-43F5-A93E-DD7B3DA792AE}.Default|Default.ActiveCfg = Default
+		{135C817D-B990-47A9-8256-6E7E75133883}.Default|Default.ActiveCfg = Default
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
