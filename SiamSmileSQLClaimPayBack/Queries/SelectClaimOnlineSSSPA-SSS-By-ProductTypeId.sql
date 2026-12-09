@@ -36,27 +36,28 @@ WHERE cid.IsActive = 1
     AND coi.IsActive = 1
     AND doc.IsActive = 1
     AND cid.ClaimHeaderGroupCode = 'AGAO-441-69120014-0'
-    AND 
+    AND
     (
-    co.ProductTypeId = 6  -- PH
-    AND 
-    coi.ClaimAdmitTypeCode IN 
         (
-            '4000',
-            '4001',
-            '4005',
-            '5001',
-            '5002'
+            co.ProductTypeId = 6 -- PH
+            AND coi.ClaimAdmitTypeCode IN
+            (
+                '4000',
+                '4001',
+                '5001',
+                '5002'
+            )
         )
-
-    OR co.ProductTypeId = 26 -- PA
-     AND 
-    coi.ClaimAdmitTypeCode IN 
+        OR
         (
-            '4005',
-            '4006',
-            '4006_2',
-            '4007',
-            '4008'
+            co.ProductTypeId = 26 -- PA
+            AND coi.ClaimAdmitTypeCode IN
+            (
+                '4005',
+                '4006',
+                '4006_2',
+                '4007',
+                '4008'
+            )
         )
-    )
+    );
