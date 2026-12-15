@@ -272,13 +272,18 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CPB 1.12.7", "CPB 1.12.7", 
 		Releases\CPB_1_12_7\4_Alter_usp_Out2ApproveMonitor_Select.sql = Releases\CPB_1_12_7\4_Alter_usp_Out2ApproveMonitor_Select.sql
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "OutBilling", "OutBilling", "{1B28B991-0867-4670-A16A-AF0D9CE60489}"
+	ProjectSection(SolutionItems) = preProject
+		StoredProcedures\OutBilling\usp_Out2ApproveMonitor_Select.sql = StoredProcedures\OutBilling\usp_Out2ApproveMonitor_Select.sql
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Default|Default = Default|Default
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{81F9C8E8-7583-A700-5CE6-F9B6F3403E8E}.Default|Default.ActiveCfg = Default
-		{135C817D-B990-47A9-8256-6E7E75133883}.Default|Default.ActiveCfg = Default
+		{7458756C-2479-4C21-B76D-E9F2499AB928}.Default|Default.ActiveCfg = Default
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -298,6 +303,7 @@ Global
 		{9AA84E26-27E2-4622-97B4-7835278DEDA9} = {F80D3B85-AB47-5930-801D-7C791D7FDAAC}
 		{FBC24B28-E686-4D8E-AEF8-523062EA21C0} = {F80D3B85-AB47-5930-801D-7C791D7FDAAC}
 		{E48D52FC-DF97-4E33-8490-6598C0D68418} = {F80D3B85-AB47-5930-801D-7C791D7FDAAC}
+		{1B28B991-0867-4670-A16A-AF0D9CE60489} = {8329704F-7C6F-FD37-A35E-8B48EB0EC483}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {2C88ABC5-1689-4730-9D29-A234455C538E}
