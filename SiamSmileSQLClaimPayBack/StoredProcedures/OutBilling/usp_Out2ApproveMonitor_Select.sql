@@ -141,9 +141,26 @@ WHERE
 		)
 	AND ( 
 		 @SearchDetail IS NOT NULL
-		 AND 
-		  tbh.BillingRequestGroupCode LIKE '%' + @SearchDetail + '%'
-		  OR tbr.BillingRequestItemCode = @SearchDetail 
+		 AND  
+		    (
+				LEFT(@SearchDetail, 3) = N'BQI'
+				AND
+				tbr.BillingRequestItemCode = @SearchDetail 	
+			)
+		  OR
+			(
+				LEFT(@SearchDetail, 2) = N'CL'
+				AND EXISTS
+				(
+					SELECT 1
+					FROM dbo.ClaimHeaderGroupImportDetail AS chgid
+						INNER JOIN dbo.BillingRequestItem bi
+							ON chgid.ClaimHeaderGroupImportDetailId = bi.ClaimHeaderGroupImportDetailId
+					WHERE chgid.ClaimCode = @SearchDetail
+					AND bi.BillingRequestItemCode = tbr.BillingRequestItemCode
+				)
+			)
+		  OR tbh.BillingRequestGroupCode LIKE '%' + @SearchDetail + '%'
 		  OR @SearchDetail IS NULL
 		  --OR bge.ClaimCode = @SearchDetail
 		  --OR bge.ClaimHeaderGroupCode = @SearchDetail
