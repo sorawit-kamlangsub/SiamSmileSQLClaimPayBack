@@ -1,6 +1,6 @@
 ﻿USE [ClaimPayBack]
 GO
-/****** Object:  StoredProcedure [dbo].[usp_BillingRequestResultImportGroup_Select]    Script Date: 15/7/2569 11:34:19 ******/
+/****** Object:  StoredProcedure [dbo].[usp_BillingRequestResultImportGroup_Select]    Script Date: 12/19/2026 1:57:14 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -25,10 +25,51 @@ BEGIN
 	DECLARE @_TmpCode VARCHAR(20) = @TmpCode; 
 	DECLARE @_BillingRequestGroupCode NVARCHAR(MAX) = @BillingRequestGroupCode; 
 
+	DECLARE @NewTmpCode  NVARCHAR(MAX);
+	--
+	;WITH SplitCode AS
+	(
+	    SELECT LTRIM(RTRIM(
+	        X.N.value('.', 'NVARCHAR(100)')
+	    )) AS BillingRequestGroupCode
+	    FROM
+	    (
+	        SELECT CAST(
+	            '<i>' +
+	            REPLACE(
+	                (SELECT @TmpCode AS [text()] FOR XML PATH('')),
+	                ',',
+	                '</i><i>'
+	            ) +
+	            '</i>' AS XML
+	        ) AS XmlData
+	    ) AS D
+	    CROSS APPLY D.XmlData.nodes('/i') AS X(N)
+	),
+	GroupedCode AS
+	(
+	    SELECT BillingRequestGroupCode
+	    FROM SplitCode
+	    WHERE BillingRequestGroupCode <> ''
+	    GROUP BY BillingRequestGroupCode
+	    HAVING COUNT(*) > 1
+	)
+	SELECT @NewTmpCode =
+	    STUFF(
+	        (
+	            SELECT ',' + BillingRequestGroupCode
+	            FROM GroupedCode
+	            ORDER BY BillingRequestGroupCode
+	            FOR XML PATH(''), TYPE
+	        ).value('.', 'NVARCHAR(MAX)'),
+	        1, 1, ''
+	    );
+	--
+
 	SELECT
 	*
 	INTO #tmpTmplist
-	FROM dbo.func_SplitStringToTable(@TmpCode,',')	
+	FROM dbo.func_SplitStringToTable(@NewTmpCode,',')	
 	
 	SELECT
 	*
@@ -59,6 +100,7 @@ BEGIN
 		 )
 		OR (
 			@_TmpCode IS NULL 
+			AND bg.ClaimHeaderGroupTypeId IN (3)
 			AND 
 			EXISTS 
 				(
