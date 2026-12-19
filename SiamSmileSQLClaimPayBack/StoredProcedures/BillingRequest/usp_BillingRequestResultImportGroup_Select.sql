@@ -1,6 +1,6 @@
 ﻿USE [ClaimPayBack]
 GO
-/****** Object:  StoredProcedure [dbo].[usp_BillingRequestResultImportGroup_Select]    Script Date: 12/19/2026 1:57:14 PM ******/
+/****** Object:  StoredProcedure [dbo].[usp_BillingRequestResultImportGroup_Select]    Script Date: 12/19/2026 1:54:36 PM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -52,7 +52,7 @@ BEGIN
 	    FROM SplitCode
 	    WHERE BillingRequestGroupCode <> ''
 	    GROUP BY BillingRequestGroupCode
-	    HAVING COUNT(*) > 1
+	    HAVING COUNT(*) > 0
 	)
 	SELECT @NewTmpCode =
 	    STUFF(
