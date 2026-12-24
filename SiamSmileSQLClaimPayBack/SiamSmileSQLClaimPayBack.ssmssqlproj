@@ -92,9 +92,9 @@
           <FullPath>SelectClaimOnlindDocId.sql</FullPath>
         </FileNode>
         <FileNode Name="SelectISCDoc.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:27.254.238.180:False:devread</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>27.254.238.180</AssociatedConnSrvName>
+          <AssociatedConnUserName>devread</AssociatedConnUserName>
           <FullPath>SelectISCDoc.sql</FullPath>
         </FileNode>
         <FileNode Name="SelectTestImportBSForNewProduct.sql">
